@@ -1,21 +1,17 @@
-name: Workflow PR Only
+name: PR Demo
 
 on:
-
-pull request: branches: ( "main" ]
+  pull_request:
+    branches:
+      - main
 
 jobs:
+  test:
+    runs-on: ubuntu-latest
 
-pr_job:
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
 
-runs-on: ubuntu-latest
-
-steps:
-
-name: Message PR run: echo "Ce workflow se déclenche UNIQUEMENT lors
-
-- name: Télécharger le code
-
-uses: actions/checkout@v3
-
-- name: Lister les fichiers run: 1s-
+      - name: Display message
+        run: echo "Workflow triggered by Pull Request!"
